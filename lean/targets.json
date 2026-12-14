@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-114335-B329-IdealZeroProductProbabilitiesDetermineLoewyLengths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1623892571eb1639396c9e266908fd7a46eb722331bcb8e47201ccacc35b219f",
+      "source": {
+        "revision": "5a9f66a0a9b59276412848318841ee2d8ffd994a",
+        "path": "README.md",
+        "sha256": "9686122abaeccd3b4fd4e595a6d16348d343186bb1ad09b61ca02bbadda05e6a",
+        "authors": [
+          "Sukrit Chakraborty",
+          "Sourav Kanti Patra"
+        ],
+        "locator": "Section 4.3, Conjecture 4.11, printed page and PDF page 13.",
+        "prior_credit": "Sukrit Chakraborty and Sourav Kanti Patra posed Conjecture 4.11 and supplied the chain-ring count, product formula and asymptotics used in the proof below. The local full-text review of their paper derived a proof of the full conjecture, expanded in the accompanying solution.md and confirmed in an independent review. The exact count of nonzero ideal products gives the decay rates. They determine the minimum Loewy length and its multiplicity from the common probability sequence. Termwise cancellation of the positive common factors and induction recover the entire multiset, including field factors and the empty-product case. The proof is retained locally. Its public registration is unverified."
+      },
+      "reading": {
+        "en": {
+          "statement": "**Conjecture 4.11.** Let\n\n$$\nR\\cong\\prod_{i=1}^{m}R_i,\\qquad S\\cong\\prod_{j=1}^{\\ell}S_j,\n$$\n\nbe finite principal ideal rings, where each component is a finite chain ring. If\n\n$$\n\\zeta_k(R)=\\zeta_k(S)\n$$\n\nfor every integer $k\\ge 2$, then\n\n$$\nm=\\ell,\n$$\n\nand, after a permutation of indices, the corresponding chain-ring components have the same Loewy lengths.\n\nThe conclusion says there is a bijection $\\sigma\\colon\\{1,\\ldots,m\\}\\to\\{1,\\ldots,\\ell\\}$ with $\\lambda(R_i)=\\lambda(S_{\\sigma(i)})$ for every $i$.",
+          "title": "Chakraborty–Patra Conjecture 4.11 on Loewy lengths",
+          "value": "The full sequence of ideal zero-product probabilities determines the multiset of chain-ring Loewy lengths for any given decomposition of a finite principal ideal ring."
+        },
+        "zh": {
+          "statement": "设 $R,S$ 为有限交换含幺主理想环，并给定分解\n\n$$\nR\\cong\\prod_{i=1}^{m}R_i,\\qquad S\\cong\\prod_{j=1}^{\\ell}S_j,\n$$\n\n其中每个因子都是有限链环。若对每个整数 $k\\ge 2$ 都有 $\\zeta_k(R)=\\zeta_k(S)$，则 $m=\\ell$，且存在指标双射 $\\sigma\\colon\\{1,\\ldots,m\\}\\to\\{1,\\ldots,\\ell\\}$，使得对每个 $i$ 都有\n\n$$\n\\lambda(R_i)=\\lambda(S_{\\sigma(i)}).\n$$\n\n因此，结论等价于两组链环因子的 Loewy 长度多重集相等。",
+          "title": "Chakraborty–Patra 猜想 4.11：链环因子的 Loewy 长度",
+          "value": "有限主理想环的整个理想零积概率序列决定任意给定链环分解的 Loewy 长度多重集。"
+        }
+      }
+    }
+  }
 }
