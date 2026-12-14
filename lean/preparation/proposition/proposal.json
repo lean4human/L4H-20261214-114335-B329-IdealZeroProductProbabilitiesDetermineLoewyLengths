@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "be finite principal ideal rings, where each component is a finite chain ring. If",
+      "id": "finite-principal-rings",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (R : Type u) (S : Type v)\n    [CommRing R] [Finite R] [IsPrincipalIdealRing R]\n    [CommRing S] [Finite S] [IsPrincipalIdealRing S]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ideals of a finite chain ring $A$ are totally ordered by inclusion.",
+      "id": "finite-chain-factors",
+      "lean_fragment": "    (m l : ℕ) (A : Fin m → Type w) (B : Fin l → Type x)\n    [∀ i, CommRing (A i)] [∀ j, CommRing (B j)]\n    [∀ i, Finite (A i)] [∀ j, Finite (B j)]\n    [∀ i, Nontrivial (A i)] [∀ j, Nontrivial (B j)],\n    (∀ i (I J : Ideal (A i)), I ≤ J ∨ J ≤ I) →\n    (∀ j (I J : Ideal (B j)), I ≤ J ∨ J ≤ I) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR\\cong\\prod_{i=1}^{m}R_i,\\qquad S\\cong\\prod_{j=1}^{\\ell}S_j,\n$$",
+      "id": "given-decompositions",
+      "lean_fragment": "    (R ≃+* ((i : Fin m) → A i)) →\n    (S ≃+* ((j : Fin l) → B j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\mathfrak m$ is its unique maximal ideal, its Loewy length is $\\lambda(A)=\\min\\{n\\in\\mathbb Z_{\\ge 1}\\mid\\mathfrak m^n=(0)\\}$. A field has length $1$.",
+      "id": "loewy-length",
+      "lean_fragment": "noncomputable def ChakrabortyPatraConjecture411.loewyLength (A : Type u) [CommRing A] : ℕ :=\n  sInf {n : ℕ | 0 < n ∧ ∃ M : Ideal A, M.IsMaximal ∧ M ^ n = ⊥}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge 2$, write $\\mathcal I(A)$ for the set of all ideals, including $(0)$ and $A$. The probability is\n\n$$\n\\zeta_k(A)=\n\\frac{\\bigl|\\{(I_1,\\ldots,I_k)\\in\\mathcal I(A)^k\\mid I_1\\cdots I_k=(0)\\}\\bigr|}\n     {|\\mathcal I(A)|^k}.\n$$\n\nThe tuples are ordered and repetition is allowed. The product in the numerator is ideal multiplication.",
+      "id": "zero-product-probability",
+      "lean_fragment": "noncomputable def ChakrabortyPatraConjecture411.idealZeroProductProbability (R : Type u) [CommRing R] (k : ℕ) : ℚ :=\n  (Nat.card {I : Fin k → Ideal R // (∏ i, I i) = ⊥} : ℚ) /\n    (Nat.card (Ideal R) : ℚ) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\zeta_k(R)=\\zeta_k(S)\n$$\n\nfor every integer $k\\ge 2$, then",
+      "id": "equality-at-every-arity",
+      "lean_fragment": "    (∀ k : ℕ, 2 ≤ k → ChakrabortyPatraConjecture411.idealZeroProductProbability R k = ChakrabortyPatraConjecture411.idealZeroProductProbability S k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nm=\\ell,\n$$\n\nand, after a permutation of indices, the corresponding chain-ring components have the same Loewy lengths.\n\nThe conclusion says there is a bijection $\\sigma\\colon\\{1,\\ldots,m\\}\\to\\{1,\\ldots,\\ell\\}$ with $\\lambda(R_i)=\\lambda(S_{\\sigma(i)})$ for every $i$.",
+      "id": "factor-count-and-length-pairing",
+      "lean_fragment": "    m = l ∧ ∃ e : Fin m ≃ Fin l, ∀ i, ChakrabortyPatraConjecture411.loewyLength (A i) = ChakrabortyPatraConjecture411.loewyLength (B (e i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The decompositions are given ring isomorphisms and all chain-ring factors are nonzero. If the empty product is allowed, it is the zero ring and its ideal zero-product probability is $1$.",
+      "id": "empty-product",
+      "lean_fragment": "    (m l : ℕ) (A : Fin m → Type w) (B : Fin l → Type x)\n    [∀ i, CommRing (A i)] [∀ j, CommRing (B j)]\n    [∀ i, Finite (A i)] [∀ j, Finite (B j)]\n    [∀ i, Nontrivial (A i)] [∀ j, Nontrivial (B j)],\n    (∀ i (I J : Ideal (A i)), I ≤ J ∨ J ≤ I) →\n    (∀ j (I J : Ideal (B j)), I ≤ J ∨ J ≤ I) →\n    (R ≃+* ((i : Fin m) → A i)) →\n    (S ≃+* ((j : Fin l) → B j)) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a9f66a0a9b59276412848318841ee2d8ffd994a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives the complete implication for two arbitrary given decompositions. Equality at every arity of at least two entails equal factor counts and a pairing that preserves the Loewy lengths. The written proof recovers the smallest length and its multiplicity from the decay of the nonzero-product probability, then repeats after canceling the common factors.",
+      "credit": "Sukrit Chakraborty and Sourav Kanti Patra posed Conjecture 4.11 and supplied the definitions, product law, chain-ring count and asymptotics in arXiv:2608.14618v1. A later Codex-assisted full-text review derived the complete proof, expanded in the local solution.md and checked in the independent mathematical review. The registered citation and agent disclosure record these contributions. A public proof permalink and a formal certificate remain unverified.",
+      "motivation": "Chakraborty and Patra observed that the ideal zero-product probability for a finite chain ring is determined by its Loewy length. They asked whether the full sequence of probabilities for a finite principal ideal ring recovers the lengths, with multiplicity, of its chain-ring factors.",
+      "statement": "**Conjecture 4.11.** Let\n\n$$\nR\\cong\\prod_{i=1}^{m}R_i,\\qquad S\\cong\\prod_{j=1}^{\\ell}S_j,\n$$\n\nbe finite principal ideal rings, where each component is a finite chain ring. If\n\n$$\n\\zeta_k(R)=\\zeta_k(S)\n$$\n\nfor every integer $k\\ge 2$, then\n\n$$\nm=\\ell,\n$$\n\nand, after a permutation of indices, the corresponding chain-ring components have the same Loewy lengths.\n\nThe conclusion says there is a bijection $\\sigma\\colon\\{1,\\ldots,m\\}\\to\\{1,\\ldots,\\ell\\}$ with $\\lambda(R_i)=\\lambda(S_{\\sigma(i)})$ for every $i$.",
+      "title": "Chakraborty–Patra Conjecture 4.11 on Loewy lengths"
+    },
+    "zh": {
+      "contribution": "冻结命题保留任意两组给定分解的完整蕴含。所有不小于二的元数上的概率逐项相等，推出因子数相同且存在保持 Loewy 长度的指标配对。书面解答用非零积概率的衰减率确定最小长度及其重数，逐项消去共同因子后归纳。",
+      "credit": "Sukrit Chakraborty 和 Sourav Kanti Patra 在 arXiv:2608.14618v1 提出猜想 4.11，并给出所用定义、直积公式、链环计数和渐近式。随后由 Codex 参与的全文审阅推导了完整证明，展开为本地 solution.md，且经过独立数学复核。登记引文和代理披露记录了相关贡献。公开解答固定链接和形式化证书仍待核实。",
+      "motivation": "Chakraborty 和 Patra 观察到有限链环的理想零积概率由其 Loewy 长度决定。他们进一步询问，有限主理想环的整个概率序列能否恢复链环因子各长度的重数。",
+      "statement": "设 $R,S$ 为有限交换含幺主理想环，并给定分解\n\n$$\nR\\cong\\prod_{i=1}^{m}R_i,\\qquad S\\cong\\prod_{j=1}^{\\ell}S_j,\n$$\n\n其中每个因子都是有限链环。若对每个整数 $k\\ge 2$ 都有 $\\zeta_k(R)=\\zeta_k(S)$，则 $m=\\ell$，且存在指标双射 $\\sigma\\colon\\{1,\\ldots,m\\}\\to\\{1,\\ldots,\\ell\\}$，使得对每个 $i$ 都有\n\n$$\n\\lambda(R_i)=\\lambda(S_{\\sigma(i)}).\n$$\n\n因此，结论等价于两组链环因子的 Loewy 长度多重集相等。",
+      "title": "Chakraborty–Patra 猜想 4.11：链环因子的 Loewy 长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-114335-B329-IdealZeroProductProbabilitiesDetermineLoewyLengths",
+  "review_scope": {
+    "boundary_cases": "Fields have Loewy length one, equal lengths may occur several times, and the zero-length index family gives the zero ring with probability one. A nonempty product has probability less than one at every admitted arity.",
+    "correspondence": {
+      "conclusion": "The counts of factors agree and there is a bijection of their indices along which Loewy lengths agree.",
+      "correspondence": "The frozen README reproduces the original wording and displays, with the final clarifying sentence spelling out the index bijection. The registered bilingual text preserves the two given decompositions, the whole arity range, and the count and pairing. The frozen Lean proposition encodes the definitions and implication with exact rational probabilities and finite index types.",
+      "definitions": "Definition 2.1 and §2.1 on pp. 3–4 define the ordered ideal-tuple probability. Section 4.3 on p. 10 identifies the Loewy length as the least positive exponent annihilating the unique maximal ideal of a nonzero finite chain ring. The frozen helpers implement these definitions on the stated domains.",
+      "hypotheses": "Two finite commutative unital principal ideal rings have specified decompositions up to ring equivalence into nonzero finite commutative rings with totally ordered ideals. Their zero-product probabilities agree at every integer arity at least two.",
+      "reviewer": "site-review-p739D6Emq76-LxV4Y94xp3jgt2BDolPNp4lbCkGD9eI",
+      "scope": "The review covers the full Conjecture 4.11, ordinary finite commutative unital rings with the given chain-ring decompositions, and the README’s explicit empty-product convention. The later proof concerns the same domain. Its mathematical review and the source correspondence are supported by static inspection.",
+      "source_statement": "Sukrit Chakraborty and Sourav Kanti Patra, Ideal Zero-Product Probability in Finite Commutative Rings, arXiv:2608.14618v1 (2026), DOI 10.48550/arXiv.2608.14618. Section 4.3, Conjecture 4.11, printed and PDF p. 13. https://arxiv.org/pdf/2608.14618v1#page=13"
+    },
+    "dependencies": "The review uses the pinned arXiv v1 PDF, frozen README and Target.lean, registered bilingual content and credit, the publication request and the preserved solution.md. The Lean encoding uses Mathlib for ideals, finite cardinality, ring equivalence and the infimum in ℕ. Lean elaboration and kernel verification remain outside the static review.",
+    "domains": "R and S have independent carrier universes. The A and B families of finite nonzero commutative rings also have independent carrier universes. Ideal tuples and component lists use finite index types. All integers k ≥ 2 are represented by the naturally indexed tail k ≥ 2.",
+    "nonvacuity": "Finite fields give admissible one-factor examples and the same decompositions on both sides meet the equality premise. The ideal set is nonempty and finite wherever the target evaluates the probability. The local proof uses positive factor probabilities for pointwise cancellation.",
+    "preparer": "site-publication-5a9f66a0a9b59276412848318841ee2d8ffd994a",
+    "reviewer": "site-review-p739D6Emq76-LxV4Y94xp3jgt2BDolPNp4lbCkGD9eI",
+    "source_sha256": "9686122abaeccd3b4fd4e595a6d16348d343186bb1ad09b61ca02bbadda05e6a",
+    "target_digest": "1623892571eb1639396c9e266908fd7a46eb722331bcb8e47201ccacc35b219f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sukrit Chakraborty",
+      "Sourav Kanti Patra"
+    ],
+    "locator": "Section 4.3, Conjecture 4.11, printed page and PDF page 13.",
+    "path": "README.md",
+    "prior_credit": "Sukrit Chakraborty and Sourav Kanti Patra posed Conjecture 4.11 and supplied the chain-ring count, product formula and asymptotics used in the proof below. The local full-text review of their paper derived a proof of the full conjecture, expanded in the accompanying solution.md and confirmed in an independent review. The exact count of nonzero ideal products gives the decay rates. They determine the minimum Loewy length and its multiplicity from the common probability sequence. Termwise cancellation of the positive common factors and induction recover the entire multiset, including field factors and the empty-product case. The proof is retained locally. Its public registration is unverified.",
+    "revision": "5a9f66a0a9b59276412848318841ee2d8ffd994a",
+    "sha256": "9686122abaeccd3b4fd4e595a6d16348d343186bb1ad09b61ca02bbadda05e6a"
+  },
+  "source_digest": "9686122abaeccd3b4fd4e595a6d16348d343186bb1ad09b61ca02bbadda05e6a",
+  "sources": {
+    "README.md": {
+      "sha256": "9686122abaeccd3b4fd4e595a6d16348d343186bb1ad09b61ca02bbadda05e6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nuniverse u v w x\n\n/-- The fraction of ordered `k`-tuples of ideals with zero ideal product, for `2 ≤ k`. -/\nnoncomputable def ChakrabortyPatraConjecture411.idealZeroProductProbability (R : Type u) [CommRing R] (k : ℕ) : ℚ :=\n  (Nat.card {I : Fin k → Ideal R // (∏ i, I i) = ⊥} : ℚ) /\n    (Nat.card (Ideal R) : ℚ) ^ k\n\n/-- The length of a nonzero finite chain ring, whose maximal ideal is unique and nilpotent. -/\nnoncomputable def ChakrabortyPatraConjecture411.loewyLength (A : Type u) [CommRing A] : ℕ :=\n  sInf {n : ℕ | 0 < n ∧ ∃ M : Ideal A, M.IsMaximal ∧ M ^ n = ⊥}\n\n/-- Chakraborty and Patra, arXiv:2608.14618v1, Conjecture 4.11. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type u) (S : Type v)\n    [CommRing R] [Finite R] [IsPrincipalIdealRing R]\n    [CommRing S] [Finite S] [IsPrincipalIdealRing S]\n    (m l : ℕ) (A : Fin m → Type w) (B : Fin l → Type x)\n    [∀ i, CommRing (A i)] [∀ j, CommRing (B j)]\n    [∀ i, Finite (A i)] [∀ j, Finite (B j)]\n    [∀ i, Nontrivial (A i)] [∀ j, Nontrivial (B j)],\n    (∀ i (I J : Ideal (A i)), I ≤ J ∨ J ≤ I) →\n    (∀ j (I J : Ideal (B j)), I ≤ J ∨ J ≤ I) →\n    (R ≃+* ((i : Fin m) → A i)) →\n    (S ≃+* ((j : Fin l) → B j)) →\n    (∀ k : ℕ, 2 ≤ k → ChakrabortyPatraConjecture411.idealZeroProductProbability R k = ChakrabortyPatraConjecture411.idealZeroProductProbability S k) →\n    m = l ∧ ∃ e : Fin m ≃ Fin l, ∀ i, ChakrabortyPatraConjecture411.loewyLength (A i) = ChakrabortyPatraConjecture411.loewyLength (B (e i))\n",
+    "state": "preparing",
+    "target_digest": "1623892571eb1639396c9e266908fd7a46eb722331bcb8e47201ccacc35b219f"
+  },
+  "target_id": "proposition"
+}
