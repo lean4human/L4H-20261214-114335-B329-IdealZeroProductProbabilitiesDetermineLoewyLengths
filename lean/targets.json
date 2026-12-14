@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1623892571eb1639396c9e266908fd7a46eb722331bcb8e47201ccacc35b219f",
-      "source": {
-        "revision": "5a9f66a0a9b59276412848318841ee2d8ffd994a",
-        "path": "README.md",
-        "sha256": "9686122abaeccd3b4fd4e595a6d16348d343186bb1ad09b61ca02bbadda05e6a",
-        "authors": [
-          "Sukrit Chakraborty",
-          "Sourav Kanti Patra"
-        ],
-        "locator": "Section 4.3, Conjecture 4.11, printed page and PDF page 13.",
-        "prior_credit": "Sukrit Chakraborty and Sourav Kanti Patra posed Conjecture 4.11 and supplied the chain-ring count, product formula and asymptotics used in the proof below. The local full-text review of their paper derived a proof of the full conjecture, expanded in the accompanying solution.md and confirmed in an independent review. The exact count of nonzero ideal products gives the decay rates. They determine the minimum Loewy length and its multiplicity from the common probability sequence. Termwise cancellation of the positive common factors and induction recover the entire multiset, including field factors and the empty-product case. The proof is retained locally. Its public registration is unverified."
-      },
       "reading": {
         "en": {
           "statement": "**Conjecture 4.11.** Let\n\n$$\nR\\cong\\prod_{i=1}^{m}R_i,\\qquad S\\cong\\prod_{j=1}^{\\ell}S_j,\n$$\n\nbe finite principal ideal rings, where each component is a finite chain ring. If\n\n$$\n\\zeta_k(R)=\\zeta_k(S)\n$$\n\nfor every integer $k\\ge 2$, then\n\n$$\nm=\\ell,\n$$\n\nand, after a permutation of indices, the corresponding chain-ring components have the same Loewy lengths.\n\nThe conclusion says there is a bijection $\\sigma\\colon\\{1,\\ldots,m\\}\\to\\{1,\\ldots,\\ell\\}$ with $\\lambda(R_i)=\\lambda(S_{\\sigma(i)})$ for every $i$.",
@@ -36,7 +23,44 @@
           "title": "Chakraborty–Patra 猜想 4.11：链环因子的 Loewy 长度",
           "value": "有限主理想环的整个理想零积概率序列决定任意给定链环分解的 Loewy 长度多重集。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Fields have Loewy length one, equal lengths may occur several times, and the zero-length index family gives the zero ring with probability one. A nonempty product has probability less than one at every admitted arity.",
+        "correspondence": {
+          "conclusion": "The counts of factors agree and there is a bijection of their indices along which Loewy lengths agree.",
+          "correspondence": "The frozen README reproduces the original wording and displays, with the final clarifying sentence spelling out the index bijection. The registered bilingual text preserves the two given decompositions, the whole arity range, and the count and pairing. The frozen Lean proposition encodes the definitions and implication with exact rational probabilities and finite index types.",
+          "definitions": "Definition 2.1 and §2.1 on pp. 3–4 define the ordered ideal-tuple probability. Section 4.3 on p. 10 identifies the Loewy length as the least positive exponent annihilating the unique maximal ideal of a nonzero finite chain ring. The frozen helpers implement these definitions on the stated domains.",
+          "hypotheses": "Two finite commutative unital principal ideal rings have specified decompositions up to ring equivalence into nonzero finite commutative rings with totally ordered ideals. Their zero-product probabilities agree at every integer arity at least two.",
+          "reviewer": "site-review-p739D6Emq76-LxV4Y94xp3jgt2BDolPNp4lbCkGD9eI",
+          "scope": "The review covers the full Conjecture 4.11, ordinary finite commutative unital rings with the given chain-ring decompositions, and the README’s explicit empty-product convention. The later proof concerns the same domain. Its mathematical review and the source correspondence are supported by static inspection.",
+          "source_statement": "Sukrit Chakraborty and Sourav Kanti Patra, Ideal Zero-Product Probability in Finite Commutative Rings, arXiv:2608.14618v1 (2026), DOI 10.48550/arXiv.2608.14618. Section 4.3, Conjecture 4.11, printed and PDF p. 13. https://arxiv.org/pdf/2608.14618v1#page=13"
+        },
+        "dependencies": "The review uses the pinned arXiv v1 PDF, frozen README and Target.lean, registered bilingual content and credit, the publication request and the preserved solution.md. The Lean encoding uses Mathlib for ideals, finite cardinality, ring equivalence and the infimum in ℕ. Lean elaboration and kernel verification remain outside the static review.",
+        "domains": "R and S have independent carrier universes. The A and B families of finite nonzero commutative rings also have independent carrier universes. Ideal tuples and component lists use finite index types. All integers k ≥ 2 are represented by the naturally indexed tail k ≥ 2.",
+        "evidence": {
+          "audit_sha256": "21855520c469f039fe94c83740548425be2638b0e3cb445d03df858813eae2b3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7eea6f9b4772b2333358cad72f85c917a0765c8245107ae7f8fb00ad6b233874"
+        },
+        "nonvacuity": "Finite fields give admissible one-factor examples and the same decompositions on both sides meet the equality premise. The ideal set is nonempty and finite wherever the target evaluates the probability. The local proof uses positive factor probabilities for pointwise cancellation.",
+        "preparer": "site-publication-5a9f66a0a9b59276412848318841ee2d8ffd994a",
+        "reviewer": "site-review-p739D6Emq76-LxV4Y94xp3jgt2BDolPNp4lbCkGD9eI",
+        "source_sha256": "9686122abaeccd3b4fd4e595a6d16348d343186bb1ad09b61ca02bbadda05e6a",
+        "target_digest": "1623892571eb1639396c9e266908fd7a46eb722331bcb8e47201ccacc35b219f"
+      },
+      "source": {
+        "authors": [
+          "Sukrit Chakraborty",
+          "Sourav Kanti Patra"
+        ],
+        "locator": "Section 4.3, Conjecture 4.11, printed page and PDF page 13.",
+        "path": "README.md",
+        "prior_credit": "Sukrit Chakraborty and Sourav Kanti Patra posed Conjecture 4.11 and supplied the chain-ring count, product formula and asymptotics used in the proof below. The local full-text review of their paper derived a proof of the full conjecture, expanded in the accompanying solution.md and confirmed in an independent review. The exact count of nonzero ideal products gives the decay rates. They determine the minimum Loewy length and its multiplicity from the common probability sequence. Termwise cancellation of the positive common factors and induction recover the entire multiset, including field factors and the empty-product case. The proof is retained locally. Its public registration is unverified.",
+        "revision": "5a9f66a0a9b59276412848318841ee2d8ffd994a",
+        "sha256": "9686122abaeccd3b4fd4e595a6d16348d343186bb1ad09b61ca02bbadda05e6a"
+      },
+      "state": "ready",
+      "target_digest": "1623892571eb1639396c9e266908fd7a46eb722331bcb8e47201ccacc35b219f"
     }
   }
 }
